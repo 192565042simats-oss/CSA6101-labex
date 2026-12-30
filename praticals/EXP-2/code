@@ -1,0 +1,43 @@
+
+import hashlib
+
+# Create digital evidence file
+filename = "evidence.txt"
+
+with open(filename, "w") as file:
+    file.write("Original digital evidence")
+
+# Function to calculate SHA-256 hash
+def calculate_hash(filename):
+
+    sha256 = hashlib.sha256()
+
+    with open(filename, "rb") as file:
+        data = file.read()
+        sha256.update(data)
+
+    return sha256.hexdigest()
+
+
+# Calculate original hash
+original_hash = calculate_hash(filename)
+
+print("----- ORIGINAL EVIDENCE -----")
+print("Original Hash:", original_hash)
+
+# Calculate current hash
+current_hash = calculate_hash(filename)
+
+print("\n----- CURRENT EVIDENCE -----")
+print("Current Hash:", current_hash)
+
+# Verify chain of custody
+if original_hash == current_hash:
+
+    print("\nChain of Custody Verified")
+    print("Digital Evidence is Not Modified.")
+
+else:
+
+    print("\nChain of Custody Failed")
+    print("Digital Evidence is Modified.")

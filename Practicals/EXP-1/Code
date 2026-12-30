@@ -1,1 +1,44 @@
 
+import os
+import time
+
+# Create a file
+filename = "evidence.txt"
+
+with open(filename, "w") as file:
+    file.write("Original digital evidence")
+
+# Display original metadata
+print("----- BEFORE MODIFICATION -----")
+
+creation_time = os.path.getctime(filename)
+modified_time = os.path.getmtime(filename)
+
+print("File Name:", filename)
+print("Creation Time:", time.ctime(creation_time))
+print("Modification Time:", time.ctime(modified_time))
+
+# Wait for 2 seconds
+time.sleep(2)
+
+# Modify the file
+with open(filename, "a") as file:
+    file.write("\nNew data added to the file.")
+
+# Display updated metadata
+print("\n----- AFTER MODIFICATION -----")
+
+new_creation_time = os.path.getctime(filename)
+new_modified_time = os.path.getmtime(filename)
+
+print("File Name:", filename)
+print("Creation Time:", time.ctime(new_creation_time))
+print("Modification Time:", time.ctime(new_modified_time))
+
+# Detect metadata changes
+if modified_time != new_modified_time:
+    print("\nMetadata Change Detected!")
+    print("Locard's Exchange Principle Demonstrated.")
+else:
+    print("\nNo Metadata Change Detected.")
+
